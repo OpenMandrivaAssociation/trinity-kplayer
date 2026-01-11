@@ -9,17 +9,7 @@
 
 %define tde_pkg kplayer
 %define tde_prefix /opt/trinity
-%define tde_bindir %{tde_prefix}/bin
-%define tde_confdir %{_sysconfdir}/trinity
-%define tde_datadir %{tde_prefix}/share
-%define tde_docdir %{tde_datadir}/doc
-%define tde_includedir %{tde_prefix}/include
-%define tde_libdir %{tde_prefix}/%{_lib}
-%define tde_mandir %{tde_datadir}/man
-%define tde_tdeappdir %{tde_datadir}/applications/tde
-%define tde_tdedocdir %{tde_docdir}/tde
-%define tde_tdeincludedir %{tde_includedir}/tde
-%define tde_tdelibdir %{tde_libdir}/trinity
+
 
 %undefine __brp_remove_la_files
 %define dont_remove_libtool_files 1
@@ -41,23 +31,17 @@ URL:		http://www.trinitydesktop.org/
 
 License:	GPLv2+
 
-#Vendor:		Trinity Desktop
-#Packager:	Francois Andriot <francois.andriot@free.fr>
-
-Prefix:		%{tde_prefix}
 
 Source0:		https://mirror.ppa.trinitydesktop.org/trinity/releases/R%{tde_version}/main/applications/multimedia/%{tarball_name}-%{tde_version}%{?preversion:~%{preversion}}.tar.xz
 
 BuildSystem:    cmake
+
 BuildOption:    -DCMAKE_BUILD_TYPE="RelWithDebInfo"
-BuildOption:    -DCMAKE_SKIP_RPATH=OFF
-BuildOption:    -DCMAKE_SKIP_INSTALL_RPATH=OFF
-BuildOption:    -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON
-BuildOption:    -DCMAKE_INSTALL_RPATH="%{tde_libdir}"
 BuildOption:    -DCMAKE_INSTALL_PREFIX=%{tde_prefix}
-BuildOption:    -DSHARE_INSTALL_PREFIX=%{tde_datadir}
-BuildOption:    -DPLUGIN_INSTALL_DIR=%{tde_tdelibdir}
+BuildOption:    -DSHARE_INSTALL_PREFIX=%{tde_prefix}/share
+BuildOption:    -DPLUGIN_INSTALL_DIR=%{tde_prefix}/%{_lib}/trinity
 BuildOption:    -DBUILD_ALL=ON
+BuildOption:    -DWITH_GCC_VISIBILITY=%{!?with_clang:ON}%{?with_clang:OFF}
 
 BuildRequires:	trinity-tdelibs-devel >= %{tde_version}
 BuildRequires:	trinity-tdebase-devel >= %{tde_version}
@@ -106,8 +90,8 @@ file properties for setting file specific options.
 
 %conf -p
 unset QTDIR QTINC QTLIB
-export PATH="%{tde_bindir}:${PATH}"
-export PKG_CONFIG_PATH="%{tde_libdir}/pkgconfig:${PKG_CONFIG_PATH}"
+export PATH="%{tde_prefix}/bin:${PATH}"
+export PKG_CONFIG_PATH="%{tde_prefix}/%{_lib}/pkgconfig:${PKG_CONFIG_PATH}"
 
 
 %install -a
@@ -116,22 +100,22 @@ export PKG_CONFIG_PATH="%{tde_libdir}/pkgconfig:${PKG_CONFIG_PATH}"
 
 %files -f %{tde_pkg}.lang
 %defattr(-,root,root,-)
-%{tde_bindir}/kplayer
-%{tde_datadir}/apps/kplayer/
-%{tde_datadir}/icons/hicolor/*/apps/kplayer.png
-%{tde_datadir}/icons/locolor/*/apps/kplayer.png
-%{tde_datadir}/services/kplayerpart.desktop
-%{tde_tdelibdir}/libkplayerpart.la
-%{tde_tdelibdir}/libkplayerpart.so
-%{tde_tdeappdir}/kplayer.desktop
-%{tde_datadir}/apps/konqueror/servicemenus/kplayer-actions.desktop
-%{tde_datadir}/apps/konqueror/servicemenus/kplayer-directory.desktop
-%{tde_datadir}/apps/konqueror/servicemenus/kplayer-next.desktop
-%{tde_datadir}/apps/konqueror/servicemenus/kplayer-play-queue.desktop
-%lang(da) %{tde_tdedocdir}/HTML/da/kplayer/
-%lang(en) %{tde_tdedocdir}/HTML/en/kplayer/
-%lang(es) %{tde_tdedocdir}/HTML/es/kplayer/
-%lang(it) %{tde_tdedocdir}/HTML/it/kplayer/
-%lang(pt) %{tde_tdedocdir}/HTML/pt/kplayer/
-%lang(sv) %{tde_tdedocdir}/HTML/sv/kplayer/
+%{tde_prefix}/bin/kplayer
+%{tde_prefix}/share/apps/kplayer/
+%{tde_prefix}/share/icons/hicolor/*/apps/kplayer.png
+%{tde_prefix}/share/icons/locolor/*/apps/kplayer.png
+%{tde_prefix}/share/services/kplayerpart.desktop
+%{tde_prefix}/%{_lib}/trinity/libkplayerpart.la
+%{tde_prefix}/%{_lib}/trinity/libkplayerpart.so
+%{tde_prefix}/share/applications/tde/kplayer.desktop
+%{tde_prefix}/share/apps/konqueror/servicemenus/kplayer-actions.desktop
+%{tde_prefix}/share/apps/konqueror/servicemenus/kplayer-directory.desktop
+%{tde_prefix}/share/apps/konqueror/servicemenus/kplayer-next.desktop
+%{tde_prefix}/share/apps/konqueror/servicemenus/kplayer-play-queue.desktop
+%lang(da) %{tde_prefix}/share/doc/tde/HTML/da/kplayer/
+%lang(en) %{tde_prefix}/share/doc/tde/HTML/en/kplayer/
+%lang(es) %{tde_prefix}/share/doc/tde/HTML/es/kplayer/
+%lang(it) %{tde_prefix}/share/doc/tde/HTML/it/kplayer/
+%lang(pt) %{tde_prefix}/share/doc/tde/HTML/pt/kplayer/
+%lang(sv) %{tde_prefix}/share/doc/tde/HTML/sv/kplayer/
 
